@@ -1,0 +1,343 @@
+DEPENDÊNCIAS NUGET DO PULSO — versões, autores e licenças
+
+BlackSharp.Core/1.0.7
+Autores: BlackSharp.Core
+Copyright: Florian K.
+Projeto: https://github.com/Blacktempel/BlackSharp
+Licença: MPL-2.0 https://licenses.nuget.org/MPL-2.0
+
+DiskInfoToolkit/1.1.2
+Autores: DiskInfoToolkit
+Copyright: Florian K.
+Projeto: https://github.com/Blacktempel/DiskInfoToolkit
+Licença: MPL-2.0 https://licenses.nuget.org/MPL-2.0
+
+HidSharp/2.6.4
+Autores: James F. Bellinger
+Copyright: Copyright 2010-2025 James Bellinger
+Projeto: https://software.seekye.com/hidsharp
+Licença: LICENSE.txt https://aka.ms/deprecateLicenseUrl
+
+LibreHardwareMonitorLib/0.9.6
+Autores: LibreHardwareMonitorLib
+Copyright: LibreHardwareMonitor
+Projeto: https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+Licença: MPL-2.0 https://licenses.nuget.org/MPL-2.0
+
+Microsoft.Extensions.Configuration/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Configuration.Abstractions/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Configuration.Binder/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Configuration.CommandLine/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Configuration.EnvironmentVariables/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Configuration.FileExtensions/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Configuration.Json/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Configuration.UserSecrets/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.DependencyInjection/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.DependencyInjection.Abstractions/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Diagnostics/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Diagnostics.Abstractions/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.FileProviders.Abstractions/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.FileProviders.Physical/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.FileSystemGlobbing/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Hosting/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Hosting.Abstractions/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Hosting.WindowsServices/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Logging/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Logging.Abstractions/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Logging.Configuration/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Logging.Console/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Logging.Debug/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Logging.EventLog/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Logging.EventSource/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Options/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Options.ConfigurationExtensions/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Microsoft.Extensions.Primitives/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+Mono.Posix.NETStandard/1.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://go.microsoft.com/fwlink/?linkid=869051
+Licença:  https://go.microsoft.com/fwlink/?linkid=869050
+
+RAMSPDToolkit-NDD/1.4.2
+Autores: RAMSPDToolkit-NDD
+Copyright: Florian K.
+Projeto: https://github.com/Blacktempel/RAMSPDToolkit
+Licença: MPL-2.0 https://licenses.nuget.org/MPL-2.0
+
+runtime.android-arm.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.android-arm64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.android-x64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.android-x86.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.linux-arm.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.linux-arm64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.linux-bionic-arm64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.linux-bionic-x64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.linux-musl-arm.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.linux-musl-arm64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.linux-musl-x64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.linux-x64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.maccatalyst-arm64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.maccatalyst-x64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.osx-arm64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+runtime.osx-x64.runtime.native.System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+System.CodeDom/10.0.2
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+System.Diagnostics.EventLog/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+System.IO.FileSystem.AccessControl/5.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://github.com/dotnet/runtime
+Licença: MIT https://licenses.nuget.org/MIT
+
+System.IO.Ports/10.0.3
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+System.Management/10.0.2
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT
+
+System.ServiceProcess.ServiceController/10.0.0
+Autores: Microsoft
+Copyright: © Microsoft Corporation. All rights reserved.
+Projeto: https://dot.net/
+Licença: MIT https://licenses.nuget.org/MIT

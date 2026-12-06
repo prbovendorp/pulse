@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <UseWindowsForms>true</UseWindowsForms>
+        <AssemblyName>Pulso</AssemblyName>
+        <ApplicationIcon>../../assets/Pulso.ico</ApplicationIcon>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <Version>0.4.1</Version>
+        <Product>Pulse</Product>
+        <Title>Pulse</Title>
+        <Description>Pulse — monitor de hardware</Description>
+        <EmbedServicePayload Condition="'$(EmbedServicePayload)' == ''">true</EmbedServicePayload>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../Pulso.Contracts/Pulso.Contracts.csproj" />
+        <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+        <PackageReference Include="System.Management" Version="10.0.2" />
+        <EmbeddedResource Include="../../extension/manifest.json" LogicalName="Pulso.Extension.manifest.json" />
+        <EmbeddedResource Include="../../extension/video.js" LogicalName="Pulso.Extension.video.js" />
+        <EmbeddedResource Include="../../extension/background.js" LogicalName="Pulso.Extension.background.js" />
+        <EmbeddedResource Include="../../extension/LEIA-ME.txt" LogicalName="Pulso.Extension.LEIA-ME.txt" />
+        <EmbeddedResource Include="../../assets/Pulso.ico" LogicalName="Pulso.Icon" />
+        <EmbeddedResource Include="../../artifacts/service.zip" LogicalName="Pulso.Service.zip" Condition="'$(EmbedServicePayload)' == 'true' And Exists('../../artifacts/service.zip')" />
+    </ItemGroup>
+</Project>

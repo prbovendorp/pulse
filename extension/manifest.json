@@ -1,0 +1,18 @@
+{
+    "manifest_version": 3,
+    "name": "Pulse — FPS e frametime de vídeo",
+    "version": "0.2.0",
+    "description": "Mede FPS e intervalos dos quadros do vídeo visível na aba ativa para o Pulse local.",
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAneAkiSQVoQHm5BWCMCqfP4Dc2oSpMdXFM/ZfC4aFwv6DVK7nQ7+1uEYD7yP9Yq9EoJ+MP+aGjUNevyB10hzCpgurj0odUI4X7dbC1LBtaH8iqoRrSwFk0wVbGJJ+wmC6HeZg10mClH/8NV5p7/OUU/ooIhRFd3TtE3hBndY7s/c1G6JCv1CRVcLAvSKhaVtpwd2oeEtV0ZXzf3gGg+Fev+IxP9GaJ/8pG6hJlQ0BeNVZeGLoHjkcyETXKpDriJkBABwazUgGRnWzs/zs/ABfvViDtJvbf2wd73AWnbVvKVuap3wb2x38XRk56A55IstHvtOzZnUXzFNrNPxRTpHPKQIDAQAB",
+    "permissions": ["nativeMessaging"],
+    "background": { "service_worker": "background.js" },
+    "content_scripts": [
+        {
+            "matches": ["http://*/*", "https://*/*"],
+            "js": ["video.js"],
+            "all_frames": true,
+            "run_at": "document_idle"
+        }
+    ],
+    "action": { "default_title": "Pulse: FPS do vídeo da aba ativa" }
+}

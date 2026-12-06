@@ -1,0 +1,4 @@
+# Preserve upstream notices as supplied; their original whitespace is intentional.
+licenses/** -whitespace linguist-vendored
+*.png binary
+*.ico binary

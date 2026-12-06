@@ -1,0 +1,30 @@
+name: Relatar problema
+description: Sensor, FPS, instalação ou aparência do Pulse
+title: "[Problema] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Versão do Pulse
+      placeholder: "0.4.1"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Windows e hardware
+      description: Informe versão do Windows, CPU, GPUs e escala de tela, quando relevante.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: O que aconteceu?
+      description: Passos para reproduzir, resultado esperado e resultado observado. Para vídeo, informe navegador e uso da extensão.
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Imagens ou detalhes adicionais
+      description: Anexe uma captura do problema, se ajudar.

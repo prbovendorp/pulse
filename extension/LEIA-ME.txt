@@ -1,0 +1,41 @@
+PULSE — FPS E FRAMETIME DE VÍDEO PARA CHROME E EDGE
+
+1. Mantenha o Pulso.exe em sua localização definitiva.
+2. Na bandeja do Pulse, escolha "Instalar extensão de vídeo (Chrome / Edge)".
+   Isso registra a ponte local apenas para seu usuário, sem administrador.
+3. No assistente, clique no navegador desejado para abrir a página de extensões.
+4. Ative o modo de desenvolvedor e clique em "Carregar sem compactação".
+5. Use "Copiar caminho da pasta" no assistente e selecione essa pasta Extension.
+6. Recarregue as abas já abertas, inclusive o YouTube, e inicie um vídeo.
+
+O ID esperado é ecmpjmgjjokomfeobhnhdolkckmmkbfb.
+Instale separadamente em cada navegador/perfil no qual deseja usar.
+
+A extensão mede quadros enviados ao compositor do vídeo visível na aba ativa.
+Não lê nem envia URL, título, conteúdo de página, imagem ou áudio ao Pulse.
+A comunicação ocorre por Native Messaging e pipe local, sem porta de rede.
+O script precisa poder acessar as páginas com vídeo. Páginas internas do
+navegador, algumas páginas protegidas e reprodutores fora de HTML <video>
+podem não disponibilizar essa medição. Vídeos em shadow DOM fechado não
+são detectados nesta versão. Para mais de um vídeo, prioriza tela cheia,
+reprodução ativa e área visível, nessa ordem.
+
+Vídeo pausado/finalizado: 0 FPS. Vídeo iniciando sem amostra: —.
+Sem vídeo na aba ativa: FPS de apresentação do navegador pelo PresentMon.
+A GPU do navegador pode ser compartilhada entre janelas/abas; essa medida
+de apresentação não equivale a uma contagem isolada de cada aba.
+Outros programas continuam usando a captura normal do Pulse.
+
+Sem extensão ou com conexão expirada, o Pulse informa nas configurações
+que a leitura é de apresentação do navegador; não presume FPS de vídeo.
+Após mover o executável ou atualizar esta extensão, configure a ponte
+novamente na bandeja e use o botão de recarregar da página de extensões.
+
+Remover: remova a extensão pela página do navegador. A ponte por usuário
+fica em HKCU\Software\Google\Chrome\NativeMessagingHosts\com.pulso.browser
+e HKCU\Software\Microsoft\Edge\NativeMessagingHosts\com.pulso.browser.
+Os arquivos de integração ficam em %LOCALAPPDATA%\Pulso\Browser.
+
+Frametime: intervalos observados entre quadros enviados ao compositor,
+em lotes limitados aos últimos 10 segundos. Não mede tempo de decodificação
+ou GPU. O agendamento do navegador pode afetar as amostras.

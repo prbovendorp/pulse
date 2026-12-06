@@ -1,0 +1,8 @@
+[
+    { "name": "LibreHardwareMonitor", "package": "LibreHardwareMonitorLib/0.9.6", "license": "MPL-2.0", "repository": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor.git", "commit": "3d331e3370efb858411f19511373eff65a218701" },
+    { "name": "BlackSharp.Core", "package": "BlackSharp.Core/1.0.7", "license": "MPL-2.0", "repository": "https://github.com/Blacktempel/BlackSharp.git", "commit": "c70b735c6cec123ee8a046ac4a0bc6c606f52cf0" },
+    { "name": "DiskInfoToolkit", "package": "DiskInfoToolkit/1.1.2", "license": "MPL-2.0", "repository": "https://github.com/Blacktempel/DiskInfoToolkit.git", "commit": "25319eae5781e75bcf141e844ceab2afe94d40ea" },
+    { "name": "RAMSPDToolkit-NDD", "package": "RAMSPDToolkit-NDD/1.4.2", "license": "MPL-2.0", "repository": "https://github.com/Blacktempel/RAMSPDToolkit.git", "commit": "3b47b960e0830fef344624ad5e389675d5f0a1ce" },
+    { "name": "PawnIO", "package": "PawnIO/2.1.0", "license": "GPL-2.0-or-later with upstream exception", "repository": "https://github.com/namazso/PawnIO.git", "commit": "e1043d7750f501b6b0d3ac0a71bd5b9406cd17b6" },
+    { "name": "PawnIO.Modules", "package": "PawnIO.Modules/0.1.6", "license": "LGPL-2.1", "repository": "https://github.com/namazso/PawnIO.Modules.git", "commit": "4aa792beb020a14c8261072e9786d2dfb38489d9" }
+]

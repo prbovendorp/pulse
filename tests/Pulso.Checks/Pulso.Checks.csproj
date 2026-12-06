@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <UseWindowsForms>true</UseWindowsForms>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../../src/Pulso.Contracts/Pulso.Contracts.csproj" />
+        <ProjectReference Include="../../src/Pulso.App/Pulso.App.csproj" />
+        <Compile Include="../../src/Pulso.Service/FrameWindow.cs" Link="FrameWindow.cs" />
+        <Compile Include="../../src/Pulso.Service/SensorSampler.cs" Link="SensorSampler.cs" />
+        <Compile Include="../../src/Pulso.Service/GpuLoadSelection.cs" Link="GpuLoadSelection.cs" />
+        <PackageReference Include="System.Management" Version="10.0.2" />
+    </ItemGroup>
+</Project>
