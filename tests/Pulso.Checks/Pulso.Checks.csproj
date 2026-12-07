@@ -9,6 +9,7 @@
         <Compile Include="../../src/Pulso.Service/FrameWindow.cs" Link="FrameWindow.cs" />
         <Compile Include="../../src/Pulso.Service/SensorSampler.cs" Link="SensorSampler.cs" />
         <Compile Include="../../src/Pulso.Service/GpuLoadSelection.cs" Link="GpuLoadSelection.cs" />
+        <Compile Include="../../src/Pulso.Service/NvidiaThermalStatus.cs" Link="NvidiaThermalStatus.cs" />
         <PackageReference Include="System.Management" Version="10.0.2" />
     </ItemGroup>
 </Project>

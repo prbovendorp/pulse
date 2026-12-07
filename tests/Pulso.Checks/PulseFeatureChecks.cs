@@ -4,6 +4,19 @@ using Pulso.Service;
 
 internal static class PulseFeatureChecks
 {
+    private sealed class NativeWindowFixture : NativeWindow, IDisposable
+    {
+        public NativeWindowFixture()
+        {
+            CreateHandle(new CreateParams { Parent = new IntPtr(-3) });
+        }
+
+        public void Dispose()
+        {
+            DestroyHandle();
+        }
+    }
+
     public static void Run()
     {
         static void Check(bool condition, string message)
@@ -14,6 +27,23 @@ internal static class PulseFeatureChecks
             }
         }
 
+        using (GlobalHotkey shortcut = new(() => { }))
+        {
+            if (shortcut.Registered)
+            {
+                using GlobalHotkey duplicate = new(() => { });
+                Check(!duplicate.Registered, "Atalho global deve detectar combinação já registrada.");
+                using NativeWindowFixture conflict = new();
+                Check(!NativeMethods.RegisterHotKey(conflict.Handle, 42, 0x2 | 0x1, (uint)Keys.F10),
+                    "Atalho deve registrar Ctrl+Alt+F10, sem substituir Alt por Shift.");
+            }
+        }
+        Dictionary<string, FrequencyPeak> frequencies = new();
+        DateTimeOffset measuredAt = DateTimeOffset.UtcNow;
+        Check(FrequencyHistory.Record(frequencies, "cpu", "CPU", 4500, measuredAt), "Salvar primeira frequência.");
+        Check(!FrequencyHistory.Record(frequencies, "cpu", "CPU", 4500, measuredAt.AddMinutes(1)), "Empate preserva horário.");
+        Check(!FrequencyHistory.Record(frequencies, "cpu", "CPU", double.NaN, measuredAt), "Ignorar frequência inválida.");
+        Check(FrequencyHistory.Record(frequencies, "cpu", "CPU", 4600, measuredAt.AddMinutes(2)), "Salvar frequência maior.");
         DateTimeOffset first = new(2026, 12, 3, 14, 0, 0, TimeSpan.Zero);
         Check(GpuLoadSelection.Read([("GPU Core", 32), ("D3D 3D", 80)]) == 32,
             "Sensor de núcleo disponível deve ter prioridade no uso da GPU.");
@@ -46,10 +76,14 @@ internal static class PulseFeatureChecks
             "Os horários de CPU e GPU precisam ser independentes.");
         string path = Path.GetFullPath("artifacts/pulse-peak-settings-test.json");
         settings.CpuDisplayName = "Apelido preservado";
+        settings.OverlayMonitor = "monitor de teste";
+        settings.StartMinimized = true;
         settings.Save(path);
         AppSettings restored = AppSettings.Load(path);
         Check(restored.TemperaturePeaks["cpu:CPU teste"].Celsius == 84 && restored.CpuDisplayName == "Apelido preservado",
             "Máximas e preferências anteriores devem sobreviver à reabertura.");
+        Check(restored.FrequencyPeaks["gpu:gpu:GPU teste"].Mhz == 1700 && restored.StartMinimized && restored.OverlayMonitor == "monitor de teste",
+            "Frequências, monitor e início minimizado persistem ao reabrir.");
         int samplingCount = 0;
         using (SensorSampler sampler = new(_ =>
         {
@@ -58,6 +92,7 @@ internal static class PulseFeatureChecks
             {
                 CpuName = "CPU capturada",
                 CpuTemperature = sequence == 2 ? 95 : 70,
+                CpuClockMhz = sequence == 2 ? 5000 : 3500,
                 Timestamp = first.AddSeconds(sequence)
             };
         }, CancellationToken.None))
@@ -68,6 +103,8 @@ internal static class PulseFeatureChecks
             {
                 Thread.Sleep(25);
             }
+            Check(sampler.Current.FrequencyPeaks["cpu:CPU capturada"].Mhz == 5000,
+                "Coletor retém o pico de frequência entre consultas.");
             AppSettings delayedClient = new();
             TemperatureRecords.Update(delayedClient, sampler.Current);
             Check(delayedClient.TemperaturePeaks["cpu:CPU capturada"] is { Celsius: 95 } measured &&

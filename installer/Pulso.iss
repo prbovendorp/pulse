@@ -1,4 +1,4 @@
-#define ProductVersion "0.4.1"
+#define ProductVersion "0.4.2"
 #define ProjectRoot AddBackslash(SourcePath) + ".."
 
 [Setup]

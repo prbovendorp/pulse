@@ -10,8 +10,12 @@ internal sealed class SensorSampler : IDisposable
     // Pô, se vai copiar o código ao menos manda um pix simbólico pra: midgardbarbershop@gmail.com
     private readonly SemaphoreSlim changed = new(0, 1);
     private readonly Task sampling;
-    private TelemetrySnapshot current = new() { CollectorRevision = 4 };
+    private TelemetrySnapshot current = new() { CollectorRevision = 6 };
     private readonly Dictionary<string, TemperaturePeak> temperaturePeaks = new();
+    private readonly Dictionary<string, FrequencyPeak> frequencyPeaks = new();
+    private readonly Dictionary<string, ResourcePeak> powerPeaks = new();
+    private readonly Dictionary<string, ResourcePeak> memoryPeaks = new();
+    private readonly Dictionary<string, ThermalDetection> thermalDetections = new();
     private readonly Action? refreshHardware;
     private long requestedRefresh;
     private long appliedRefresh;
@@ -66,14 +70,23 @@ internal sealed class SensorSampler : IDisposable
                         HardwareRefreshToken = appliedRefresh
                     };
                     TemperatureHistory.Update(temperaturePeaks, snapshot);
-                    snapshot = snapshot with { TemperaturePeaks = new Dictionary<string, TemperaturePeak>(temperaturePeaks) };
+                    FrequencyHistory.Update(frequencyPeaks, snapshot);
+                    ResourceHistory.Update(powerPeaks, memoryPeaks, thermalDetections, snapshot);
+                    snapshot = snapshot with
+                    {
+                        TemperaturePeaks = new Dictionary<string, TemperaturePeak>(temperaturePeaks),
+                        FrequencyPeaks = new Dictionary<string, FrequencyPeak>(frequencyPeaks),
+                        PowerPeaks = new Dictionary<string, ResourcePeak>(powerPeaks),
+                        MemoryPeaks = new Dictionary<string, ResourcePeak>(memoryPeaks),
+                        ThermalDetections = new Dictionary<string, ThermalDetection>(thermalDetections)
+                    };
                     Volatile.Write(ref current, snapshot);
                 }
                 catch (Exception exception)
                 {
                     Volatile.Write(ref current, new TelemetrySnapshot
                     {
-                        CollectorRevision = 4,
+                        CollectorRevision = 6,
                         SensorIntervalMs = interval,
                         SensorWarning = $"Falha ao atualizar sensores: {exception.Message}"
                     });

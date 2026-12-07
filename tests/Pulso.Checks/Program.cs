@@ -136,6 +136,7 @@ Console.WriteLine($"{assertions} verificações passaram.");
 await BrowserChecks.RunAsync();
 await ConfigurationChecks.RunAsync();
 PulseFeatureChecks.Run();
+ResourceChecks.Run();
 if (args.Contains("--browser-only"))
 {
     return;

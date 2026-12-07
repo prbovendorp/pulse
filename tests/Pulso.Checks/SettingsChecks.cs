@@ -112,14 +112,16 @@ internal static class SettingsChecks
                 };
                 TelemetrySnapshot designData = OverlayPreview.IllustrativeData() with
                 {
+                    CpuPowerWatts = 54,
+                    CpuThermalThrottling = null,
                     Gpus = [new("preview", "RTX 3060")],
-                    GpuReadings = [new("preview", "RTX 3060", 57, 1702, 1.5, 6, 7001, 68)]
+                    GpuReadings = [new("preview", "RTX 3060", 57, 1702, 1.5, 6, 7001, 68, 120, false)]
                 };
                 TemperatureRecords.Update(designSettings, designData with
                 {
                     Timestamp = new DateTimeOffset(2026, 12, 3, 14, 32, 18, TimeSpan.FromHours(-3)),
                     CpuTemperature = 84,
-                    GpuReadings = [new("preview", "RTX 3060", 76, 1702, 1.5, 6, 7001, 68)]
+                    GpuReadings = [new("preview", "RTX 3060", 76, 1702, 1.5, 6, 7001, 68, 130, true)]
                 });
                 using SettingsForm design = new(designSettings, icon, () => { });
                 design.StartPosition = FormStartPosition.Manual;
@@ -139,6 +141,28 @@ internal static class SettingsChecks
                 {
                     throw new InvalidOperationException("O registro de máximas não apareceu nas configurações.");
                 }
+                Label[] recordLabels = Descendants(design).OfType<Label>().ToArray();
+                if (!recordLabels.Any(label => label.Text.EndsWith(" W")) ||
+                    !recordLabels.Any(label => label.Text.EndsWith(" GB")) ||
+                    !recordLabels.Single(label => label.AccessibleName == "Estado da limitação térmica").Text.Contains("Primeiro sinal registrado"))
+                {
+                    throw new InvalidOperationException("Novos recordes e estado térmico devem aparecer nas configurações.");
+                }
+                Panel recordsScroll = Descendants(design).OfType<Panel>().Single(panel =>
+                    panel.GetType() == typeof(Panel) && Descendants(panel).OfType<Label>().Any(label => label.Text.EndsWith(" W")) &&
+                    !Descendants(panel).Any(control => control.AccessibleName == "Estado da limitação térmica"));
+                Panel rightScroll = Descendants(design).OfType<Panel>().Single(panel =>
+                    panel.GetType() == typeof(Panel) && Descendants(panel).Any(control => control.AccessibleName == "Estado da limitação térmica"));
+                recordsScroll.AutoScrollPosition = new Point(0, recordsScroll.VerticalScroll.Maximum);
+                rightScroll.AutoScrollPosition = new Point(0, rightScroll.VerticalScroll.Maximum);
+                Application.DoEvents();
+                using (Bitmap resources = new(design.Width, design.Height))
+                {
+                    design.DrawToBitmap(resources, new Rectangle(Point.Empty, resources.Size));
+                    resources.Save(Path.GetFullPath("artifacts/pulse-resources.png"));
+                }
+                rightScroll.AutoScrollPosition = Point.Empty;
+                recordsScroll.AutoScrollPosition = Point.Empty;
                 TrackBar scale = Descendants(design).OfType<TrackBar>().Single(control => control.AccessibleName == "Escala (%)");
                 scale.Value = 150;
                 Descendants(design).OfType<Button>().Single(button => button.Text == "Restaurar aparência").PerformClick();

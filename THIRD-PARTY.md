@@ -17,7 +17,7 @@ O instalador oficial PawnIO incluído corresponde à versão 2.1.0, publicado em
 
 ## Obter o código-fonte correspondente
 
-As [Releases do Pulse](https://github.com/prbovendorp/pulse/releases) oferecem, junto ao instalador, `Pulse-0.4.1-third-party-sources.zip`. Esse arquivo contém os snapshots dos componentes MPL/GPL/LGPL indicados acima, incluindo os submódulos necessários presentes nos repositórios. Os arquivos de licença, avisos e instruções de compilação de cada projeto são preservados. O manifesto [third-party-sources.json](third-party-sources.json) fixa os commits, obtidos dos metadados NuGet ou das tags oficiais, para identificar a fonte correspondente.
+As [Releases do Pulse](https://github.com/prbovendorp/pulse/releases) oferecem, junto ao instalador, `Pulse-0.4.2-third-party-sources.zip`. Esse arquivo contém os snapshots dos componentes MPL/GPL/LGPL indicados acima, incluindo os submódulos necessários presentes nos repositórios. Os arquivos de licença, avisos e instruções de compilação de cada projeto são preservados. O manifesto [third-party-sources.json](third-party-sources.json) fixa os commits, obtidos dos metadados NuGet ou das tags oficiais, para identificar a fonte correspondente.
 
 Também é possível obter os snapshots diretamente pelos links dos projetos. Para gerar o arquivo de fontes a partir deste repositório:
 

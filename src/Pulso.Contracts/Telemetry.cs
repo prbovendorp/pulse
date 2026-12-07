@@ -20,7 +20,7 @@ public sealed record GpuDevice(string Id, string Name);
 
 public sealed record GpuTelemetry(string Id, string Name, double? Temperature,
     double? ClockMhz, double? MemoryUsedGb, double? MemoryTotalGb, double? MemoryClockMhz = null,
-    double? UsagePercent = null);
+    double? UsagePercent = null, double? PowerWatts = null, bool? ThermalThrottling = null);
 
 public sealed record FrameTimePoint(double AgeSeconds, double Milliseconds);
 
@@ -36,6 +36,14 @@ public sealed record TelemetrySnapshot
     public double? CpuClockMhz { get; init; }
     public double? CpuUsagePercent { get; init; }
     public Dictionary<string, TemperaturePeak> TemperaturePeaks { get; init; } = new();
+    public Dictionary<string, FrequencyPeak> FrequencyPeaks { get; init; } = new();
+    public double? CpuPowerWatts { get; init; }
+    public bool? CpuThermalThrottling { get; init; }
+    public double? GpuPowerWatts { get; init; }
+    public bool? GpuThermalThrottling { get; init; }
+    public Dictionary<string, ResourcePeak> PowerPeaks { get; init; } = new();
+    public Dictionary<string, ResourcePeak> MemoryPeaks { get; init; } = new();
+    public Dictionary<string, ThermalDetection> ThermalDetections { get; init; } = new();
     public string CpuClockSource { get; init; } = "Média dos clocks dos núcleos disponíveis";
     public double? RamUsedGb { get; init; }
     public double? RamTotalGb { get; init; }

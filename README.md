@@ -1,4 +1,4 @@
-# Pulse 0.4.1 — piloto para Windows 11 x64
+# Pulse 0.4.2 — piloto para Windows 11 x64
 
 <p align="center"><img src="assets/Pulso.png" width="110" alt="Logo Pulse: monitor com traço de pulso em ciano"></p>
 
@@ -12,7 +12,7 @@ Windows 11 x64 · Interface em português · C# / .NET · Código original sob l
 
 ## Instalar e usar
 
-1. Abra a [versão mais recente](https://github.com/prbovendorp/pulse/releases/latest) e baixe `Pulse-Setup-0.4.1-win-x64.exe` em **Assets**.
+1. Abra a [versão mais recente](https://github.com/prbovendorp/pulse/releases/latest) e baixe `Pulse-Setup-0.4.2-win-x64.exe` em **Assets**.
 2. Feche uma versão anterior do Pulse e execute o instalador normalmente. O mesmo arquivo instala ou atualiza, preservando as preferências.
 3. Aceite a permissão de administrador para configurar o coletor. A interface do Pulse funciona como usuário comum. O driver de sensores PawnIO é opcional quando necessário.
 4. Abra as configurações pelo ícone na bandeja. Ajuste título, fonte, tamanho, transparência e GPUs monitoradas.
@@ -35,7 +35,9 @@ As imagens mostram o aplicativo/renderizador com **dados ilustrativos**. Sensore
 - Uso e velocidade de RAM e VRAM, com nomes de componentes editáveis.
 - FPS do aplicativo em primeiro plano; integração opcional para vídeo em Chrome/Edge.
 - Frametime magenta com histórico de dez segundos e animação com alvo de 30 FPS.
-- Recordes de temperatura com data/hora, somente nas configurações.
+- Escolha do monitor do overlay e operação na bandeja, com coleta em segundo plano.
+- Recordes de temperatura, frequência, consumo e RAM/VRAM com data/hora, somente nas configurações.
+- Indicação de limitação térmica quando o sensor/driver fornece um sinal explícito.
 - Fundo translúcido, fonte e escala ajustáveis, título e ocultação ao aproximar o mouse.
 - Tema das configurações acompanha o Windows, prévia e recolhimento à bandeja.
 
@@ -59,7 +61,7 @@ Monitor local com overlay transparente no canto superior esquerdo, CPU, RAM, par
 - Frametime opcional: últimos dez segundos, curva magenta, unidade ms e animação visual a 30 FPS enquanto necessário. Sensores mantêm o intervalo escolhido. Cada pacote preserva mínimos/máximos de janelas de 100 ms, até 200 pontos, para manter picos sem transmitir todos os quadros. Aplicativos usam intervalos entre apresentações da mesma cadeia; vídeo usa intervalos observados pela extensão, com limitações de agendamento do navegador. Pausa, expiração e mudança de fonte limpam/substituem o histórico. Não é latência de entrada nem tempo isolado da GPU. Sem gravação do gráfico no disco.
 - FPS usa valor 10% maior que na versão anterior: 17,6 pt com texto normal de 13 pt; rótulo mantém tamanho normal.
 - Aproximação do mouse considera largura e altura 10% maiores (5% de margem por lado), sem alterar a posição ou o tamanho visível. O overlay fica totalmente transparente nessa região e recupera a imagem atual ao sair.
-- Um único `Pulse-Setup-0.4.1-win-x64.exe` instala ou atualiza. Mantém o AppId do instalador anterior, a pasta Prbov e as preferências. Substitui os atalhos Pulso por Pulse e atualiza o destino da inicialização automática quando já habilitada.
+- Um único `Pulse-Setup-0.4.2-win-x64.exe` instala ou atualiza. Mantém o AppId do instalador anterior, a pasta Prbov e as preferências. Substitui os atalhos Pulso por Pulse e atualiza o destino da inicialização automática quando já habilitada.
 
 Os nomes internos `Pulso.exe`, `PulsoCollector`, pipes, chave de inicialização e pasta de preferências são mantidos para compatibilidade com versões anteriores. O nome apresentado ao usuário é Pulse.
 
@@ -79,7 +81,7 @@ Os lembretes para desenvolvedores estão somente em comentários de arquivos fon
 
 ### Instalador único
 
-Abra normalmente `artifacts/installer/Pulse-Setup-0.4.1-win-x64.exe` e aceite o UAC da instalação. O mesmo arquivo faz instalação nova ou atualização da existente. Ele instala a interface em `%ProgramFiles%\Prbov` e o coletor em `%ProgramFiles%\Prbov\Collector`, com atalho no menu Iniciar. O runtime e as dependências estão incluídos; a tarefa de instalar PawnIO é opcional, oferecida quando o driver não é detectado. A interface aberta ao concluir usa o usuário original, sem privilégios. Feche a cópia anterior antes de instalar.
+Abra normalmente `artifacts/installer/Pulse-Setup-0.4.2-win-x64.exe` e aceite o UAC da instalação. O mesmo arquivo faz instalação nova ou atualização da existente. Ele instala a interface em `%ProgramFiles%\Prbov` e o coletor em `%ProgramFiles%\Prbov\Collector`, com atalho no menu Iniciar. O runtime e as dependências estão incluídos; a tarefa de instalar PawnIO é opcional, oferecida quando o driver não é detectado. A interface aberta ao concluir usa o usuário original, sem privilégios. Feche a cópia anterior antes de instalar.
 
 Se já usa a extensão, recarregue-a em `chrome://extensions` ou `edge://extensions` e recarregue as abas com vídeo para ativar o novo frametime. O instalador prepara os arquivos e a ponte; o navegador continua controlando a ativação da extensão.
 
@@ -126,7 +128,7 @@ O rótulo FPS acompanha o tamanho normal das linhas; somente o valor usa fonte d
 - A extensão manda somente taxa e estado de vídeo/foco por Native Messaging e pipe do mesmo usuário, sem porta HTTP ou leitura de URL/título para o Pulso. Amostras expiram após 2,5 segundos, e perfis em segundo plano não apagam a leitura do perfil ativo. Páginas internas/protegidas e vídeos em shadow DOM fechado ou reprodutores não HTML podem não fornecer a leitura. Consulte [instruções da extensão](extension/LEIA-ME.txt).
 - FPS apresentado não é garantia de quadros efetivamente exibidos, nem contabiliza necessariamente geração de quadros. Outros aplicativos multiprocesso, processos protegidos e APIs não suportadas podem apresentar `—` ou exigir tratamento adicional.
 - O leitor do PresentMon acompanha eventos de todos os processos para evitar reiniciar a sessão a cada mudança de foco; apenas o PID selecionado fica em memória. Essa captura é o principal ponto a medir quanto a consumo. Desative FPS na bandeja para comparar.
-- Sem capturas CSV, histórico contínuo de sensores ou tráfego de rede na execução normal; apenas os recordes de temperatura são preservados. Diagnósticos do serviço usam a saída de console quando executado interativamente.
+- Sem capturas CSV, histórico contínuo de sensores ou tráfego de rede na execução normal; são preservados os recordes de temperatura, frequência, consumo, RAM/VRAM e o primeiro sinal explícito de limitação térmica. Diagnósticos do serviço usam a saída de console quando executado interativamente.
 - Janela sempre no topo e sem foco, com transparência e passagem de cliques. Não há garantia sobre outras janelas sempre no topo, elementos do sistema em camadas superiores, área segura do UAC, bloqueio ou tela cheia exclusiva.
 - O LibreHardwareMonitor pode depender de um driver de sensores. Políticas de segurança do Windows podem impedir sua carga; o Pulso não altera essas políticas.
 
@@ -158,3 +160,16 @@ O piloto deve ser validado nas três máquinas: sensores, adaptadores, tela/DPI,
 - PresentMon 2.3.1: https://github.com/GameTechDev/PresentMon — licença MIT em `licenses/PresentMon.txt`.
 - PawnIO: instalador oficial assinado distribuído com o LibreHardwareMonitor 0.9.6, com hash verificado no build. Projeto: https://github.com/namazso/PawnIO.Setup. Módulos 0.1.6: https://github.com/namazso/PawnIO.Modules/releases/tag/0.1.6 — LGPL-2.1 em `licenses/PawnIO-Modules.txt`.
 - .NET: https://github.com/dotnet — bibliotecas e runtime distribuídos com seus avisos.
+
+## Novidades da versão 0.4.2
+
+- Seleção de monitor em Funcionamento, com retorno à principal se a tela escolhida for desconectada.
+- Iniciar na bandeja sem overlay e monitorar em segundo plano. `--minimized` inicia sem abrir janelas.
+- Máximas de frequência de CPU/GPU e clock da VRAM com data e hora, além das temperaturas. Sem histórico contínuo; empates preservam o horário. A CPU mantém a média dos clocks dos núcleos disponíveis. Atualize também o coletor para reter picos entre consultas.
+- Ctrl+Alt+F10 corrigido: o registro anterior usava Shift no lugar de Alt. Atalho independente da janela do overlay, com aviso de falha de registro.
+
+### Recordes adicionais
+
+As configurações mostram máximos de potência do pacote da CPU e pacote/placa de cada GPU (W), RAM usada e VRAM dedicada usada por GPU (GB), com data e hora. Não soma trilhos de energia nem usa potência só do núcleo como se fosse a placa inteira. Os picos medidos ficam retidos entre consultas pelo coletor revisão 6 e persistem nas preferências mesmo com o overlay oculto. Zero medido é válido; dados ausentes usam —. Não é consumo total do PC nem energia acumulada em Wh.
+
+Limitação térmica mostra somente sinais explícitos de sensores compatíveis ou proteção térmica indicada pelo driver NVIDIA via NVAPI. CPU/AMD/Intel sem indicador compatível mostram —; isso não significa ausência de limitação. O estado atual é separado do primeiro sinal registrado, que fica salvo sem log contínuo e sem regravar cada amostra enquanto ativo. Temperatura alta ou clock menor não são usados para inferir limitação. A indicação depende do driver e não substitui um diagnóstico. Referência: [NVAPI — motivos de redução de desempenho](https://docs.nvidia.com/nvapi/group__oglapi.html).

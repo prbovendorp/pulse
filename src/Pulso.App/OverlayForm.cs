@@ -17,8 +17,6 @@ internal sealed class OverlayForm : Form
     private readonly Func<Point?> cursorReader;
     internal bool IsTransparentForHover => transparentForHover;
     // Pô, se vai copiar o código ao menos manda um pix simbólico pra: midgardbarbershop@gmail.com
-    public event Action? ToggleRequested;
-    public bool HotkeyRegistered { get; private set; }
 
     public OverlayForm(AppSettings settings, Func<Point?>? cursorReader = null)
     {
@@ -47,15 +45,8 @@ internal sealed class OverlayForm : Form
         }
     }
 
-    protected override void OnHandleCreated(EventArgs e)
-    {
-        base.OnHandleCreated(e);
-        HotkeyRegistered = NativeMethods.RegisterHotKey(Handle, 1, 0x4000 | 0x2 | 0x4, (uint)Keys.F10);
-    }
-
     protected override void OnHandleDestroyed(EventArgs e)
     {
-        NativeMethods.UnregisterHotKey(Handle, 1);
         animation.Enabled = false;
         base.OnHandleDestroyed(e);
     }
@@ -89,12 +80,6 @@ internal sealed class OverlayForm : Form
 
     protected override void WndProc(ref Message message)
     {
-        if (message.Msg == 0x0312)
-        {
-            ToggleRequested?.Invoke();
-            return;
-        }
-
         if (message.Msg == 0x0084)
         {
             message.Result = new IntPtr(-1);
@@ -104,9 +89,12 @@ internal sealed class OverlayForm : Form
         base.WndProc(ref message);
     }
 
+    private Screen SelectedScreen => Screen.AllScreens.FirstOrDefault(screen =>
+        screen.DeviceName == settings.OverlayMonitor) ?? Screen.PrimaryScreen ?? Screen.AllScreens[0];
+
     public void ApplySettings()
     {
-        Rectangle screen = Screen.PrimaryScreen?.Bounds ?? new Rectangle(0, 0, 1920, 1080);
+        Rectangle screen = SelectedScreen.Bounds;
         Location = new Point(screen.Left + settings.MarginX, screen.Top + settings.MarginY);
         hoverTimer.Enabled = Visible && settings.HideOnMouseOver;
         RenderSurface();
@@ -143,7 +131,7 @@ internal sealed class OverlayForm : Form
         int renderDpi = DeviceDpi;
         renderer.Update(settings, snapshot, renderDpi);
         Bitmap replacement = surface!;
-        Rectangle screen = Screen.PrimaryScreen?.Bounds ?? new Rectangle(0, 0, 1920, 1080);
+        Rectangle screen = SelectedScreen.Bounds;
         double fit = Math.Min(1, Math.Min((screen.Width - settings.MarginX - 12.0) / replacement.Width,
             (screen.Height - settings.MarginY - 12.0) / replacement.Height));
 

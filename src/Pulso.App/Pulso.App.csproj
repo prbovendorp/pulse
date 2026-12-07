@@ -5,7 +5,7 @@
         <AssemblyName>Pulso</AssemblyName>
         <ApplicationIcon>../../assets/Pulso.ico</ApplicationIcon>
         <ApplicationManifest>app.manifest</ApplicationManifest>
-        <Version>0.4.1</Version>
+        <Version>0.4.2</Version>
         <Product>Pulse</Product>
         <Title>Pulse</Title>
         <Description>Pulse — monitor de hardware</Description>

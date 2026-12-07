@@ -46,6 +46,6 @@ internal static class Program
             return;
         }
 
-        Application.Run(new TrayContext(args.Contains("--settings")));
+        Application.Run(new TrayContext(args.Contains("--settings"), args.Contains("--minimized")));
     }
 }

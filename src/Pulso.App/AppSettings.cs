@@ -9,6 +9,12 @@ internal sealed class AppSettings
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Pulso", "settings.json");
 
     // Pô, se vai copiar o código ao menos manda um pix simbólico pra: midgardbarbershop@gmail.com
+    public string OverlayMonitor { get; set; } = "";
+    public bool StartMinimized { get; set; }
+    public Dictionary<string, FrequencyPeak> FrequencyPeaks { get; set; } = new();
+    public Dictionary<string, ResourcePeak> PowerPeaks { get; set; } = new();
+    public Dictionary<string, ResourcePeak> MemoryPeaks { get; set; } = new();
+    public Dictionary<string, ThermalDetection> ThermalDetections { get; set; } = new();
     public int MarginX { get; set; } = 16;
     public int MarginY { get; set; } = 16;
     public int FontSize { get; set; } = 13;
@@ -57,6 +63,10 @@ internal sealed class AppSettings
             settings.GpuDisplayNames ??= new();
             settings.VramDisplayNames ??= new();
             settings.TemperaturePeaks ??= new();
+            settings.FrequencyPeaks ??= new();
+            settings.PowerPeaks ??= new();
+            settings.MemoryPeaks ??= new();
+            settings.ThermalDetections ??= new();
 
             if (settings.GpuIds.Length == 0 && !string.IsNullOrWhiteSpace(settings.GpuId))
             {

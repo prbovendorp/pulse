@@ -50,6 +50,24 @@ internal static class OverlayChecks
         VerifyFpsColors();
         using OverlayForm overlay = new(settings);
         _ = overlay.Handle;
+        foreach (Screen screen in Screen.AllScreens)
+        {
+            settings.OverlayMonitor = screen.DeviceName;
+            overlay.ApplySettings();
+            if (overlay.Location != new Point(screen.Bounds.Left + settings.MarginX, screen.Bounds.Top + settings.MarginY))
+            {
+                throw new InvalidOperationException("Overlay deve usar a origem do monitor escolhido.");
+            }
+        }
+        settings.OverlayMonitor = "monitor desconectado";
+        overlay.ApplySettings();
+        Rectangle primary = Screen.PrimaryScreen!.Bounds;
+        if (overlay.Location != new Point(primary.Left + settings.MarginX, primary.Top + settings.MarginY))
+        {
+            throw new InvalidOperationException("Monitor ausente deve retornar à tela principal.");
+        }
+        settings.OverlayMonitor = "";
+
         long styles = GetWindowLongPtr(overlay.Handle, -20).ToInt64();
 
         if ((styles & 0x080800A0) != 0x080800A0 || !overlay.TopMost || overlay.ShowInTaskbar)

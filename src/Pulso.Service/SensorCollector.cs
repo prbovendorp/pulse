@@ -14,6 +14,7 @@ internal sealed class SensorCollector : IDisposable
 
     // Pô, se vai copiar o código ao menos manda um pix simbólico pra: midgardbarbershop@gmail.com
     private string? initializationWarning;
+    private NvidiaThermalStatus? nvidiaThermal;
     private RamInventory ram = new("RAM", []);
 
     public SensorCollector()
@@ -21,6 +22,7 @@ internal sealed class SensorCollector : IDisposable
         try
         {
             computer.Open();
+            RefreshThermalReader();
             ram = RamInventory.Read();
         }
         catch (Exception exception)
@@ -72,10 +74,12 @@ internal sealed class SensorCollector : IDisposable
 
         return new TelemetrySnapshot
         {
-            CollectorRevision = 4,
+            CollectorRevision = 6,
             CpuName = cpu?.Name ?? "CPU",
             CpuTemperature = temperature,
             CpuClockMhz = clocks.Length > 0 ? clocks.Average() : null,
+            CpuPowerWatts = Positive(Find(cpu, SensorType.Power, "CPU Package", "Package")),
+            CpuThermalThrottling = ReadThermalSensor(cpu),
             CpuUsagePercent = Percentage(Find(cpu, SensorType.Load, "CPU Total")),
             RamUsedGb = hasMemory ? ToGb(memory.TotalPhysical - memory.AvailablePhysical) : null,
             RamTotalGb = hasMemory ? ToGb(memory.TotalPhysical) : null,
@@ -86,6 +90,8 @@ internal sealed class SensorCollector : IDisposable
             GpuTemperature = Find(gpu, SensorType.Temperature, "GPU Core"),
             GpuClockMhz = Find(gpu, SensorType.Clock, "GPU Core"),
             GpuUsagePercent = GpuUsage(gpu),
+            GpuPowerWatts = GpuPower(gpu),
+            GpuThermalThrottling = GpuThermal(gpu),
             VramUsedGb = MegabytesToGb(Find(gpu, SensorType.SmallData, "GPU Memory Used")),
             VramTotalGb = MegabytesToGb(Find(gpu, SensorType.SmallData, "GPU Memory Total")),
             VramClockMhz = Find(gpu, SensorType.Clock, "GPU Memory"),
@@ -96,7 +102,7 @@ internal sealed class SensorCollector : IDisposable
                 MegabytesToGb(Find(item, SensorType.SmallData, "GPU Memory Used")),
                 MegabytesToGb(Find(item, SensorType.SmallData, "GPU Memory Total")),
                 Find(item, SensorType.Clock, "GPU Memory"),
-                GpuUsage(item))).ToArray(),
+                GpuUsage(item), GpuPower(item), GpuThermal(item))).ToArray(),
             SensorWarning = warning
         };
     }
@@ -104,6 +110,7 @@ internal sealed class SensorCollector : IDisposable
     public void RefreshHardware()
     {
         computer.Reset();
+        RefreshThermalReader();
         ram = RamInventory.Read();
     }
 
@@ -140,6 +147,38 @@ internal sealed class SensorCollector : IDisposable
             .Select(sensor => (double?)sensor.Value).Max();
     }
 
+    private void RefreshThermalReader()
+    {
+        nvidiaThermal?.Dispose();
+        nvidiaThermal = computer.Hardware.Any(item => item.HardwareType == HardwareType.GpuNvidia)
+            ? new NvidiaThermalStatus() : null;
+    }
+
+    private bool? GpuThermal(IHardware? gpu)
+    {
+        if (gpu is null)
+        {
+            return null;
+        }
+        return ReadThermalSensor(gpu) ?? nvidiaThermal?.Read(gpu.Identifier.ToString());
+    }
+
+    private static bool? ReadThermalSensor(IHardware? hardware)
+    {
+        // Only explicit binary indicators qualify. Temperature and clock changes are not evidence.
+        double? value = Find(hardware, SensorType.Factor, "Thermal Throttling", "Core Thermal Throttling", "Package Thermal Throttling");
+        return value == 1 ? true : value == 0 ? false : null;
+    }
+
+    private static double? GpuPower(IHardware? gpu)
+    {
+        // Use package/board power only, without summing rails or substituting core-only power.
+        return NonNegative(Find(gpu, SensorType.Power, "GPU Package", "GPU Board Power", "GPU Total"));
+    }
+
+    // A running CPU package cannot consume zero watts. Some unavailable MSR readers return zero.
+    private static double? Positive(double? value) => value > 0 ? value : null;
+    private static double? NonNegative(double? value) => value >= 0 ? value : null;
     private static double ToGb(ulong bytes) => bytes / 1073741824.0;
     private static double? GpuUsage(IHardware? gpu)
     {
@@ -151,7 +190,11 @@ internal sealed class SensorCollector : IDisposable
     private static double? Percentage(double? value) => value is >= 0 and <= 100 ? value : null;
     private static double? MegabytesToGb(double? megabytes) => megabytes / 1024.0;
 
-    public void Dispose() => computer.Close();
+    public void Dispose()
+    {
+        nvidiaThermal?.Dispose();
+        computer.Close();
+    }
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

@@ -11,6 +11,7 @@ internal sealed class SettingsForm : Form
     private readonly TextBox status = new() { ReadOnly = true, Multiline = true, Dock = DockStyle.Fill, ScrollBars = ScrollBars.Vertical };
     private readonly CheckedListBox gpuSelector = new() { Dock = DockStyle.Top, Height = 140, CheckOnClick = true, IntegralHeight = false };
     private bool updating;
+    private CheckBox? backgroundMode;
     private readonly TableLayoutPanel nameEditors = new() { AutoSize = true, Dock = DockStyle.Top, ColumnCount = 2 };
     private readonly ToolTip detectedNameTip = new();
     private TelemetrySnapshot? detectedComponents;
@@ -26,6 +27,7 @@ internal sealed class SettingsForm : Form
     private readonly Panel peakScroll = new() { Dock = DockStyle.Top, AutoScroll = true, Height = 126 };
     private readonly List<Button> navigation = new();
     private string peakSignature = "";
+    private readonly Label thermalStatus = new() { AutoSize = true, Dock = DockStyle.Top, MaximumSize = new Size(350, 0), AccessibleName = "Estado da limitação térmica" };
     private TelemetrySnapshot? latestSnapshot;
 
     public SettingsForm(AppSettings settings, Icon icon, Action apply, Func<long>? requestHardwareRefresh = null)
@@ -127,7 +129,7 @@ internal sealed class SettingsForm : Form
         peakCard.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         peakCard.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         peakCard.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        peakCard.Controls.Add(Heading("Temperaturas máximas", 15));
+        peakCard.Controls.Add(Heading("Recordes de telemetria", 15));
         peakScroll.Controls.Add(peaks);
         peakCard.Controls.Add(peakScroll);
         peaks.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 43));
@@ -135,12 +137,15 @@ internal sealed class SettingsForm : Form
         peaks.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38));
         peakCard.Controls.Add(new Label
         {
-            Text = "Novo pico substitui o registro anterior.",
+            Text = "Novo pico substitui o registro anterior. Consumo do pacote/placa em W; uso de memória em GB. Sensores ausentes: —.",
             AutoSize = true,
             MaximumSize = new Size(350, 0),
             Margin = new Padding(0, 8, 0, 0)
         });
         right.Controls.Add(peakCard);
+        TableLayoutPanel thermalCard = AddCard(right, "Limitação térmica");
+        AddWide(thermalCard, thermalStatus);
+        AddNote(thermalCard, "Sinal explícito do sensor/driver. — indica leitura indisponível. O primeiro sinal fica salvo mesmo em segundo plano; não há log contínuo. Temperatura alta sozinha não comprova limitação.");
         TableLayoutPanel intervalCard = AddCard(right, "Atualização dos sensores");
         AddNumber(intervalCard, "A cada (s)", settings.UpdateIntervalMs / 1000m, 0.5m, 5, 0.5m,
             value => settings.UpdateIntervalMs = (int)(value * 1000), 1, "Atualizar dados a cada (s)");
@@ -202,6 +207,35 @@ internal sealed class SettingsForm : Form
         AddWide(panel, graph);
         AddNote(panel, "Posição: superior esquerdo. Frametime em magenta, últimos 10 segundos.");
         TableLayoutPanel position = AddCard(systemPage, "Posição do overlay");
+        ComboBox monitor = new ThemedComboBox { Dock = DockStyle.Top };
+        bool refreshingMonitors = false;
+        void RefreshMonitors()
+        {
+            refreshingMonitors = true;
+            monitor.Items.Clear();
+            monitor.Items.Add("Principal (automático)");
+            foreach (Screen screen in Screen.AllScreens)
+            {
+                monitor.Items.Add(screen.DeviceName);
+            }
+            monitor.SelectedItem = monitor.Items.Contains(settings.OverlayMonitor)
+                ? settings.OverlayMonitor : "Principal (automático)";
+            refreshingMonitors = false;
+        }
+        RefreshMonitors();
+        monitor.DropDown += (_, _) => RefreshMonitors();
+        monitor.SelectedIndexChanged += (_, _) =>
+        {
+            if (refreshingMonitors || monitor.SelectedIndex < 0)
+            {
+                return;
+            }
+            settings.OverlayMonitor = monitor.SelectedIndex == 0 ? "" : (string)monitor.SelectedItem!;
+            ApplyChanges();
+        };
+        AddField(position, "Monitor do overlay", monitor);
+        AddNote(position, "Se a tela escolhida for desconectada, o overlay usa a principal.");
+
         AddNumber(position, "Margem esquerda (px)", settings.MarginX, 0, 400, 1, value => settings.MarginX = (int)value);
         AddNumber(position, "Margem superior (px)", settings.MarginY, 0, 400, 1, value => settings.MarginY = (int)value);
         AddNote(position, "Ctrl + Alt + F10 mostra ou oculta o overlay.");
@@ -257,6 +291,37 @@ internal sealed class SettingsForm : Form
         CheckBox startup = new PulseToggle { Text = "Iniciar com o Windows", AutoSize = true, Checked = StartupRegistration.IsEnabled() };
         startup.CheckedChanged += (_, _) => SetStartup(startup.Checked);
         AddWide(system, startup);
+        CheckBox minimized = new PulseToggle
+        {
+            Text = "Iniciar na bandeja, sem overlay",
+            AutoSize = true,
+            Checked = settings.StartMinimized
+        };
+        minimized.CheckedChanged += (_, _) =>
+        {
+            settings.StartMinimized = minimized.Checked;
+            ApplyChanges();
+        };
+        AddWide(system, minimized);
+        CheckBox hidden = new PulseToggle
+        {
+            Text = "Monitorar em segundo plano (ocultar overlay)",
+            AutoSize = true,
+            Checked = !settings.OverlayVisible
+        };
+        backgroundMode = hidden;
+        hidden.CheckedChanged += (_, _) =>
+        {
+            if (updating)
+            {
+                return;
+            }
+            settings.OverlayVisible = !hidden.Checked;
+            ApplyChanges();
+        };
+        AddWide(system, hidden);
+        AddNote(system, "Recordes de temperatura, frequência, consumo e memória continuam salvos com o painel oculto. Feche as configurações para manter somente a bandeja.");
+
         Button install = new() { Text = "Instalar / atualizar coletor…", AutoSize = true };
         install.Click += (_, _) => ServiceSetup.RequestElevation(remove: false);
         AddWide(system, install);
@@ -337,6 +402,8 @@ internal sealed class SettingsForm : Form
     {
         apply();
         preview.RefreshPreview(latestSnapshot);
+        UpdatePeaks();
+        thermalStatus.Text = ResourceRecordsView.BuildThermalText(settings, latestSnapshot);
     }
 
     private void RestoreAppearance()
@@ -389,9 +456,14 @@ internal sealed class SettingsForm : Form
 
     private void UpdatePeaks()
     {
-        string signature = settings.CpuDisplayName + string.Join('|', settings.GpuDisplayNames.Values) +
+        ResourceRecordRow[] resourceRows = ResourceRecordsView.BuildRows(settings, latestSnapshot);
+        string signature = string.Join('|', resourceRows.Select(row => row.Component + row.Maximum + row.RecordedAt)) +
+            string.Join('|', settings.PowerPeaks.Values.Concat(settings.MemoryPeaks.Values).Select(peak => peak.Value + ":" + peak.RecordedAt.Ticks)) +
+            settings.RamDisplayName + settings.CpuDisplayName + string.Join('|', settings.GpuDisplayNames.Values) +
+            string.Join('|', settings.VramDisplayNames.Values) +
             string.Join('|', settings.TemperaturePeaks.Select(item =>
-                item.Key + item.Value.Celsius + item.Value.RecordedAt.Ticks));
+                item.Key + item.Value.Celsius + item.Value.RecordedAt.Ticks)) +
+            string.Join('|', settings.FrequencyPeaks.Select(item => item.Key + item.Value.Mhz + item.Value.RecordedAt.Ticks));
         if (peakSignature == signature && peaks.Controls.Count > 0)
         {
             return;
@@ -428,13 +500,31 @@ internal sealed class SettingsForm : Form
             AddCell(peak.RecordedAt.ToLocalTime().ToString("dd/MM/yyyy\nHH:mm:ss"), 2, row);
             row++;
         }
+        foreach ((string key, FrequencyPeak peak) in settings.FrequencyPeaks)
+        {
+            string? customName = key.StartsWith("cpu:", StringComparison.Ordinal) ? settings.CpuDisplayName :
+                key.StartsWith("vram:", StringComparison.Ordinal)
+                    ? settings.VramDisplayNames.FirstOrDefault(item => key.StartsWith("vram:" + item.Key + ":", StringComparison.Ordinal)).Value
+                    : settings.GpuDisplayNames.FirstOrDefault(item => key.StartsWith("gpu:" + item.Key + ":", StringComparison.Ordinal)).Value;
+            AddCell(AppSettings.DisplayName(customName, peak.ComponentName), 0, row);
+            AddCell($"{peak.Mhz:0.0} MHz", 1, row);
+            AddCell(peak.RecordedAt.ToLocalTime().ToString("dd/MM/yyyy\nHH:mm:ss"), 2, row);
+            row++;
+        }
+        foreach (ResourceRecordRow resource in resourceRows)
+        {
+            AddCell(resource.Component, 0, row);
+            AddCell(resource.Maximum, 1, row);
+            AddCell(resource.RecordedAt, 2, row);
+            row++;
+        }
         if (row == 1)
         {
-            AddCell("Aguardando leituras de temperatura", 0, 1);
+            AddCell("Aguardando leituras dos sensores", 0, 1);
             peaks.SetColumnSpan(peaks.Controls[^1], 3);
         }
         peaks.RowCount = row + 1;
-        peakScroll.Height = Math.Clamp(32 + settings.TemperaturePeaks.Count * 64, 75, 300);
+        peakScroll.Height = Math.Clamp(32 + (settings.TemperaturePeaks.Count + settings.FrequencyPeaks.Count + resourceRows.Length) * 64, 75, 300);
         peaks.ResumeLayout(true);
         ApplySystemTheme();
     }
@@ -559,7 +649,14 @@ internal sealed class SettingsForm : Form
 
     public void UpdateStatus(TelemetrySnapshot? snapshot, string connectionStatus)
     {
+        updating = true;
+        if (backgroundMode is not null)
+        {
+            backgroundMode.Checked = !settings.OverlayVisible;
+        }
+        updating = false;
         latestSnapshot = snapshot;
+        thermalStatus.Text = ResourceRecordsView.BuildThermalText(settings, snapshot);
         connection.Text = connectionStatus;
         previewCaption.Text = snapshot is null ? "Dados ilustrativos" : "Dados ao vivo";
         if (Visible)

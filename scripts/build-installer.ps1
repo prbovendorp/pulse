@@ -25,6 +25,6 @@ if ($LASTEXITCODE -ne 0) {
     throw 'Falha ao compilar o instalador.'
 }
 
-$installer = Join-Path $projectRoot 'artifacts\installer\Pulse-Setup-0.4.1-win-x64.exe'
+$installer = Join-Path $projectRoot 'artifacts\installer\Pulse-Setup-0.4.2-win-x64.exe'
 Get-FileHash -LiteralPath $installer -Algorithm SHA256 | Format-List
 Write-Host "Instalador único pronto: $installer"

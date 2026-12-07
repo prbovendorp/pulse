@@ -1,5 +1,16 @@
 # Validação do piloto — 03/12/2026
 
+
+## Pulse 0.4.2 — monitores e recordes em segundo plano
+
+- Seleção do monitor com retorno à tela principal quando a tela escolhida estiver ausente. Verificadas as origens das telas disponíveis e a seleção de monitor ausente; cenários de desconexão física e DPI misto ainda precisam de validação nas máquinas do piloto.
+- Início na bandeja e operação sem overlay, preservando os recordes e pausando FPS/frametime quando não há interface visível.
+- Máximas de temperatura, frequência, potência do pacote/placa e RAM/VRAM por componente, com instante da leitura. Testados empates, leituras inválidas, sensores ausentes, isolamento de GPUs, persistência e retenção de picos entre consultas.
+- Sinal térmico explícito e primeira detecção persistente, separados do estado atual. Testados sinais positivos, negativos e indisponíveis, limites de potência distintos de proteção térmica e retenção de sinal transitório. Leitura NVIDIA validada sem provocar aquecimento; não foi realizado teste de carga térmica.
+- Corrigido Ctrl+Alt+F10: Alt substitui o modificador Shift incorreto. Testado o registro da combinação e o conflito entre registros.
+- Configurações renderizadas nos temas claro/escuro; `scripts/build.ps1` e `scripts/check.ps1` aprovados. Instalador único mantém o AppId, o destino e os identificadores internos. Instalação elevada não executada durante os testes.
+
+
 ## Pulse 0.4.1 — animação de frametime a 30 FPS
 
 - Desenho independente da consulta de sensores, com cache do fundo/textos e reaproveitamento da superfície. Curva avança pelo tempo monotônico entre pacotes; mantém valores e picos reais com buffer visual de 250 ms (apresentações) e 600 ms (vídeo).
